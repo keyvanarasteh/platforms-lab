@@ -1,6 +1,25 @@
-<img src="docs/cover.png" alt="platforms-lab" width="100%">
+<div align="center">
 
 # platforms-lab
+
+<a href="https://keyvanarasteh.github.io/platforms-lab/">
+  <img src="docs/cover.png" alt="platforms-lab" width="100%">
+</a>
+
+### [keyvanarasteh.github.io/platforms-lab](https://keyvanarasteh.github.io/platforms-lab/)
+
+One Ubuntu server, thirty-six platforms: rooms, groups and permissions, handed in with Git.
+
+[![ci](https://img.shields.io/github/actions/workflow/status/keyvanarasteh/platforms-lab/ci.yml?branch=master&style=for-the-badge&label=ci)](https://github.com/keyvanarasteh/platforms-lab/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/LICENSE-Apache--2.0-blue?style=for-the-badge)](LICENSE)
+
+**İstinye Üniversitesi** · Meslek Yüksekokulu · Bilişim Güvenliği<br>
+Öğr. Gör. **Keyvan Arasteh** · [GitHub](https://github.com/keyvanarasteh) · [qrofessor.com](https://qrofessor.com)
+
+</div>
+
+It is the final-project lab of **MYO203 Açık Kaynak İşletim Sistemleri** (İstinye Üniversitesi, 2026-2027 Fall) and a
+sibling of [os-lab](https://github.com/keyvanarasteh/os-lab) and [workers-lab](https://github.com/keyvanarasteh/workers-lab).
 
 This repository is one Ubuntu server for **Açık Kaynak İşletim Sistemleri (MYO203)** only.
 

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÜçKapı</title>
+<style>
+body { margin: 0; background: #f3f7fb; color: #1f4e79; font: 16px/1.45 Segoe UI, Helvetica, Arial, sans-serif; }
+main { max-width: 680px; margin: 28px auto; padding: 0 16px 32px; }
+nav { display: flex; gap: 8px; margin: 0 0 12px; }
+button { border: 2px solid #1f4e79; background: #ffffff; color: #1f4e79; font: inherit; padding: 4px 10px; cursor: pointer; }
+button[aria-pressed="true"] { background: #1f4e79; color: #ffffff; }
+img { width: 100%; height: auto; background: #ffffff; border: 2px solid #1f4e79; }
+ul { padding-left: 18px; }
+[hidden] { display: none !important; }
+pre { background: #ffffff; border: 2px solid #1f4e79; padding: 10px; overflow-x: auto; }
+</style>
+<main>
+<nav>
+<button type="button" data-set="en" aria-pressed="true">EN</button>
+<button type="button" data-set="tr" aria-pressed="false">TR</button>
+</nav>
+<h1>ÜçKapı</h1>
+<p class="en">If school Wi-Fi rejects the DNS from DHCP, names do not resolve. Check SSH with systemctl status ssh.</p>
+<p class="tr" hidden>Okul Wi-Fi, DHCP’den gelen DNS’i reddederse ad çözülmez. SSH’ye systemctl status ssh ile bakılır.</p>
+<img src="gorev.gif" data-en="gorev.gif" data-tr="gorev.tr.gif" alt="ÜçKapı">
+<ul class="en">
+<li>Software room app, mode 770</li>
+<li>Security room log, mode 750</li>
+<li>Database room data, mode 770</li>
+</ul>
+<ul class="tr" hidden>
+<li>Yazılım odası app, mod 770</li>
+<li>Güvenlik odası log, mod 750</li>
+<li>Veritabanı odası data, mod 770</li>
+</ul>
+<h2 class="en">What to submit</h2>
+<h2 class="tr" hidden>Ne teslim edilir</h2>
+<p class="en">Folder: <code>platforms/uc-kapi/students/&lt;student-no&gt;/</code></p>
+<p class="tr" hidden>Klasör: <code>platforms/uc-kapi/students/&lt;numara&gt;/</code></p>
+<ul class="en">
+<li><code>apply.sh</code> sets up the three rooms</li>
+<li><code>task.sh</code> holds the commands below, in this order, one per line</li>
+<li><code>output.txt</code> is what your own server printed for the commands below</li>
+</ul>
+<ul class="tr" hidden>
+<li><code>apply.sh</code> üç odayı kurar</li>
+<li><code>task.sh</code> aşağıdaki komutları bu sırayla, her satırda bir tane içerir</li>
+<li><code>output.txt</code> aşağıdaki komutlarda kendi sunucunun yazdığı çıktıdır</li>
+</ul>
+<pre>echo &lt;student-no&gt; uc-kapi
+date
+hostname
+resolvectl status
+nslookup istinye.edu.tr
+systemctl status ssh</pre>
+</main>
+<script>
+const key = "platforms-lab-lang";
+function setLang(lang) {
+  const tr = lang === "tr";
+  document.documentElement.lang = tr ? "tr" : "en";
+  document.querySelectorAll(".tr").forEach((el) => { el.hidden = !tr; });
+  document.querySelectorAll(".en").forEach((el) => { el.hidden = tr; });
+  document.querySelectorAll("img[data-en]").forEach((img) => { img.src = tr ? img.dataset.tr : img.dataset.en; });
+  document.querySelectorAll("button[data-set]").forEach((btn) => { btn.setAttribute("aria-pressed", String(btn.dataset.set === (tr ? "tr" : "en"))); });
+  try { localStorage.setItem(key, tr ? "tr" : "en"); } catch (e) {}
+}
+document.querySelectorAll("button[data-set]").forEach((btn) => btn.addEventListener("click", () => setLang(btn.dataset.set)));
+let saved = "en";
+try { saved = localStorage.getItem(key) || "en"; } catch (e) {}
+setLang(saved === "tr" ? "tr" : "en");
+</script>

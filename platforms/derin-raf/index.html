@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DerinRaf</title>
+<style>
+body { margin: 0; background: #f3f7fb; color: #1f4e79; font: 16px/1.45 Segoe UI, Helvetica, Arial, sans-serif; }
+main { max-width: 680px; margin: 28px auto; padding: 0 16px 32px; }
+nav { display: flex; gap: 8px; margin: 0 0 12px; }
+button { border: 2px solid #1f4e79; background: #ffffff; color: #1f4e79; font: inherit; padding: 4px 10px; cursor: pointer; }
+button[aria-pressed="true"] { background: #1f4e79; color: #ffffff; }
+img { width: 100%; height: auto; background: #ffffff; border: 2px solid #1f4e79; }
+ul { padding-left: 18px; }
+[hidden] { display: none !important; }
+</style>
+<main>
+<nav>
+<button type="button" data-set="en" aria-pressed="true">EN</button>
+<button type="button" data-set="tr" aria-pressed="false">TR</button>
+</nav>
+<h1>DerinRaf</h1>
+<p class="en">A deep shelf on this server. Three rooms: software, security, database.</p>
+<p class="tr" hidden>Derin raf bu sunucudadır. Üç oda vardır: yazılım, güvenlik, veritabanı.</p>
+<img src="platform.gif" data-en="platform.gif" data-tr="platform.tr.gif" alt="DerinRaf">
+<ul class="en">
+<li>Software room app, mode 770</li>
+<li>Security room log, mode 750</li>
+<li>Database room data, mode 770</li>
+</ul>
+<ul class="tr" hidden>
+<li>Yazılım odası app, mod 770</li>
+<li>Güvenlik odası log, mod 750</li>
+<li>Veritabanı odası data, mod 770</li>
+</ul>
+</main>
+<script>
+const key = "platforms-lab-lang";
+function setLang(lang) {
+  const tr = lang === "tr";
+  document.documentElement.lang = tr ? "tr" : "en";
+  document.querySelectorAll(".tr").forEach((el) => { el.hidden = !tr; });
+  document.querySelectorAll(".en").forEach((el) => { el.hidden = tr; });
+  document.querySelectorAll("img[data-en]").forEach((img) => { img.src = tr ? img.dataset.tr : img.dataset.en; });
+  document.querySelectorAll("button[data-set]").forEach((btn) => { btn.setAttribute("aria-pressed", String(btn.dataset.set === (tr ? "tr" : "en"))); });
+  try { localStorage.setItem(key, tr ? "tr" : "en"); } catch (e) {}
+}
+document.querySelectorAll("button[data-set]").forEach((btn) => btn.addEventListener("click", () => setLang(btn.dataset.set)));
+let saved = "en";
+try { saved = localStorage.getItem(key) || "en"; } catch (e) {}
+setLang(saved === "tr" ? "tr" : "en");
+</script>

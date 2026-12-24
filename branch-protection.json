@@ -1,0 +1,6 @@
+{
+  "required_pull_request": true,
+  "block_direct_push_master": true,
+  "block_force_push": true,
+  "required_status_checks": ["ci"]
+}

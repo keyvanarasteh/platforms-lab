@@ -178,3 +178,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; 
   aside > button { width: auto; white-space: nowrap; }
   article { min-height: 0; }
 }
+
+.bar button.guide { background: #2f66f6; font-weight: 600; }
+.watch { margin-top: 6px; padding: 5px 12px; border: 0; border-radius: 8px; background: #48484a; }
+.video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; margin: 0 0 10px; }
+.video.soon { display: grid; place-items: center; background: #2a2a2c; color: #aeaeb2; }

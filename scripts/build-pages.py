@@ -10,6 +10,7 @@ Only the files named here are copied. Student folders are never published.
 All links are relative, so the site works under /<repo-name>/.
 """
 import html
+import json
 import re
 import shutil
 import sys
@@ -104,14 +105,39 @@ def panes(slug: str, task: str) -> list[tuple]:
     return out
 
 
+def watch(chapter: str) -> str:
+    """A link from a platform window to the matching guide video."""
+    return f'<button type="button" class="watch" data-guide="{chapter}">▶ {t("Watch how", "Videoda izle")}</button>'
+
+
+def guide_panes() -> list[tuple]:
+    out = []
+    for n, c in enumerate(json.loads((SITE / "guide.json").read_text(encoding="utf-8")), 1):
+        video = c["youtube"]
+        assert re.fullmatch(r"(|[A-Za-z0-9_-]{11})", video), f"guide.json: youtube must be the 11-character id, not {video!r}"
+        if video:
+            player = (f'<iframe class="video" title="{c["en"]}" data-video="https://www.youtube-nocookie.com/embed/{video}" '
+                      'allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')
+        else:
+            player = f'<div class="video soon">{t("Video coming soon", "Video yakında")}</div>'
+        out.append((c["id"], c["en"], c["tr"], "#2f66f6", str(n), player + rows(*c["steps"]), False))
+    return out
+
+
 def window(slug: str, name: str, task: str) -> str:
+    chapters = {"predict": "predict", "rooms": "rooms", "output": "output", "submit": "hand-in"}
+    mine = [p[:5] + (p[5] + (watch(chapters[p[0]]) if p[0] in chapters else ""),) + p[6:] for p in panes(slug, task)]
+    return dialog(slug, name, mine)
+
+
+def dialog(wid: str, name: str, items: list[tuple]) -> str:
     side, heads, body = "", "", ""
-    for n, (key, en, tr, colour, glyph, content, is_page) in enumerate(panes(slug, task)):
+    for n, (key, en, tr, colour, glyph, content, is_page) in enumerate(items):
         on, hidden = (' class="on"', "") if n == 0 else ("", " hidden")
         side += f'<button type="button" data-pane="{key}"{on}><i style="background:{colour}">{glyph}</i>{t(en, tr)}</button>'
         heads += f'<span data-pane="{key}"{'' if n == 0 else ' style="display:none"'}>{t(en, tr)}</span>'
         body += f'<section data-pane="{key}"{' class="page"' if is_page else ''}{hidden}>{content}</section>'
-    return (f'<dialog id="{slug}" aria-label="{name}"><aside><div class="lights"><form method="dialog"><button aria-label="Close"></button></form><i></i><i></i></div>{side}</aside>'
+    return (f'<dialog id="{wid}" aria-label="{name}"><aside><div class="lights"><form method="dialog"><button aria-label="Close"></button></form><i></i><i></i></div>{side}</aside>'
             f"<article><h2>{heads}</h2>{body}</article></dialog>\n")
 
 
@@ -143,6 +169,7 @@ def main() -> int:
         task = next(t.name for t in (platform / "tasks").iterdir() if t.is_dir())
         icons[slug] = f'<button type="button" class="app" data-open="{slug}"><img src="platforms/{slug}/logo.png" alt="" loading="lazy"><span>{name}</span></button>'
         windows += window(slug, name, task)
+    windows += dialog("guide", "Guide", guide_panes())
 
     groups = (
         ("Required", "Zorunlu", REQUIRED),
@@ -159,7 +186,7 @@ def main() -> int:
 <title>platforms-lab</title>
 <style>
 {css}</style>
-<div class="bar"><b>platforms-lab</b><a href="{REPO}">GitHub</a><a href="LICENSE">{t("License", "Lisans")}</a>
+<div class="bar"><b>platforms-lab</b><button type="button" class="guide" data-open="guide">▶ {t("Guide", "Rehber")}</button><a href="{REPO}">GitHub</a><a href="LICENSE">{t("License", "Lisans")}</a>
 <span class="space">{t("Deadline 30.12.2026 23:59", "Son teslim 30.12.2026 23:59")}</span>
 <span><button type="button" data-set="en">EN</button><button type="button" data-set="tr">TR</button></span></div>
 <main>{grid}</main>

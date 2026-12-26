@@ -30,7 +30,7 @@ PY
 # In a pull request (BASE_SHA set) only the files it changes are checked, so one
 # broken file already on master cannot block everyone else.
 if [ -n "${BASE_SHA:-}" ]; then
-  changed=$(git -C "$root" diff --name-only --no-renames "$BASE_SHA"...HEAD)
+  changed=$(git -C "$root" -c core.quotepath=off diff --name-only --no-renames "$BASE_SHA"...HEAD)
   mine=$(printf '%s\n' "$changed" | grep -E '^platforms/[^/]+/students/' || true)
   other=$(printf '%s\n' "$changed" | grep -vE '^platforms/[^/]+/students/' || true)
   if [ -n "$mine" ]; then

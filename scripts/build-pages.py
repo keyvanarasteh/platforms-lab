@@ -172,12 +172,26 @@ def main() -> int:
         windows += window(slug, name, task)
     windows += dialog("guide", "Guide", guide_panes())
 
+    status = json.loads((SITE / "status.json").read_text(encoding="utf-8"))
+    ready, reserved = status["ready"], status["reserved"]
+    assert set(ready + reserved) <= set(icons) - set(REQUIRED), "status.json: unknown or required platform"
+    for slug in reserved:
+        icons[slug] = icons[slug].replace('class="app"', 'class="app taken"').replace("</button>", f'<em>{t("Reserved", "Rezerve")}</em></button>')
+    taken = set(ready + reserved)
     groups = (
-        ("Required", "Zorunlu", REQUIRED),
-        ("Optional, harder", "İsteğe bağlı, zor", HARD),
-        ("More platforms", "Diğer platformlar", tuple(s for s in icons if s not in REQUIRED + HARD)),
+        ("ready", "✓", "Ready to use", "Kullanıma hazır", tuple(ready), ("Appears here when its first pull request is merged.", "İlk pull request birleştirilince burada görünür.")),
+        ("reserved", "◆", "Reserved", "Rezerve", tuple(s for s in reserved if s not in ready), ("Reserve one with your first pull request for it, or ask in the course group.", "İlk pull request’inle ya da ders grubuna yazarak rezerve et.")),
+        ("", "", "Required", "Zorunlu", REQUIRED, ("Everyone does these three. They cannot be reserved.", "Herkes bu üçünü yapar. Rezerve edilemez.")),
+        ("", "", "Optional, harder", "İsteğe bağlı, zor", tuple(s for s in HARD if s not in taken), None),
+        ("", "", "More platforms", "Diğer platformlar", tuple(s for s in icons if s not in taken and s not in REQUIRED + HARD), None),
     )
-    grid = "".join(f'<h1>{t(en, tr)}</h1><div class="grid">{"".join(icons[s] for s in slugs)}</div>' for en, tr, slugs in groups)
+
+    def group(kind: str, mark: str, en: str, tr: str, slugs: tuple, note: tuple | None) -> str:
+        title = f'<span class="label {kind}">{mark} {t(en, tr)}</span>' if kind else t(en, tr)
+        hint = f'<p class="note">{t(*note)}</p>' if note else ""
+        return f'<h1>{title}</h1>{hint}<div class="grid">{"".join(icons[s] for s in slugs)}</div>'
+
+    grid = "".join(group(*g) for g in groups)
     css = (SITE / "home.css").read_text(encoding="utf-8")
     script = (SITE / "home.js").read_text(encoding="utf-8")
     (out / "index.html").write_text(f"""<!doctype html>

@@ -40,7 +40,7 @@ async function closeDialog(dialog) {
 }
 
 function loadFrame(dialog) {
-  const frame = dialog.querySelector("section:not([hidden]) iframe");
+  const frame = dialog.querySelector("section:not([hidden]) iframe[data-src]");
   if (!frame) return;
   const src = frame.dataset.src + "?window=" + lang;
   if (frame.getAttribute("src") !== src) frame.setAttribute("src", src);
@@ -55,12 +55,30 @@ function setLang(next) {
   try { localStorage.setItem(key, lang); } catch (e) {}
 }
 
+// Only the video on screen is loaded, so switching chapter or closing stops playback.
+function syncVideos() {
+  document.querySelectorAll("iframe[data-video]").forEach((frame) => {
+    const shown = frame.closest("dialog").open && !frame.closest("section").hidden;
+    if (!shown) frame.removeAttribute("src");
+    else if (!frame.getAttribute("src")) frame.setAttribute("src", frame.dataset.video);
+  });
+}
+
+function showPane(dialog, pane) {
+  dialog.querySelectorAll("aside > [data-pane]").forEach((b) => b.classList.toggle("on", b.dataset.pane === pane));
+  dialog.querySelectorAll("section").forEach((s) => { s.hidden = s.dataset.pane !== pane; });
+  dialog.querySelectorAll("h2 > span").forEach((s) => { s.style.display = s.dataset.pane === pane ? "" : "none"; });
+  loadFrame(dialog);
+  syncVideos();
+}
+
 function open(id) {
   const dialog = document.getElementById(id);
   if (!dialog || dialog.tagName !== "DIALOG") return;
   dialog.removeAttribute("data-closing");
   if (!dialog.open) dialog.showModal();
   loadFrame(dialog);
+  syncVideos();
 }
 
 document.addEventListener("click", (event) => {
@@ -68,16 +86,22 @@ document.addEventListener("click", (event) => {
   if (set) { setLang(set.dataset.set); return; }
   const app = event.target.closest("[data-open]");
   if (app) { open(app.dataset.open); return; }
+  const guide = event.target.closest("[data-guide]");
+  if (guide) {
+    guide.closest("dialog").close();
+    open("guide");
+    showPane(document.getElementById("guide"), guide.dataset.guide);
+    return;
+  }
   const dialog = event.target.closest("dialog");
   if (!dialog) return;
   if (event.target === dialog) { closeDialog(dialog); return; }
   const tab = event.target.closest("aside > [data-pane]");
   if (!tab) return;
-  dialog.querySelectorAll("aside > [data-pane]").forEach((b) => b.classList.toggle("on", b === tab));
-  dialog.querySelectorAll("section").forEach((s) => { s.hidden = s.dataset.pane !== tab.dataset.pane; });
-  dialog.querySelectorAll("h2 > span").forEach((s) => { s.style.display = s.dataset.pane === tab.dataset.pane ? "" : "none"; });
-  loadFrame(dialog);
+  showPane(dialog, tab.dataset.pane);
 });
+
+document.addEventListener("close", syncVideos, true);
 
 document.addEventListener("cancel", (event) => {
   if (event.target.tagName === "DIALOG") {

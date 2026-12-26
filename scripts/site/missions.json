@@ -1,0 +1,182 @@
+{
+ "acilis-hat": {
+  "value": "hazir",
+  "en": "The line must say it is ready once the network is up.",
+  "tr": "Ağ açılınca hat hazır olduğunu söylemeli."
+ },
+ "ada-pazar": {
+  "value": "Europe/London GMT",
+  "en": "The island market trades on London time.",
+  "tr": "Ada pazarı Londra saatiyle çalışır."
+ },
+ "beyaz-liste": {
+  "value": "8081",
+  "en": "Add the guest door 8081 to the white list.",
+  "tr": "Beyaz listeye 8081 numaralı konuk kapısını ekle."
+ },
+ "bulut-raf": {
+  "value": "cloudflare.com",
+  "en": "The cloud shelf looks up its cloud provider.",
+  "tr": "Bulut rafı bulut sağlayıcısının adresini arar."
+ },
+ "derin-raf": {
+  "value": "stok",
+  "en": "The deep shelf reports its stock at every boot.",
+  "tr": "Derin raf her açılışta stoğunu bildirir."
+ },
+ "ev-depo": {
+  "value": "tree",
+  "en": "The home depot needs a tool that draws its shelves as a tree.",
+  "tr": "Ev deposu raflarını ağaç gibi çizen bir araç ister."
+ },
+ "gece-defter": {
+  "value": "wikipedia.org",
+  "en": "The night ledger looks up its encyclopedia.",
+  "tr": "Gece defteri ansiklopedisinin adresini arar."
+ },
+ "gece-nobet": {
+  "value": "nobet",
+  "en": "The night guard reports in only after the network is up.",
+  "tr": "Gece nöbetçisi ağ açılmadan rapor veremez."
+ },
+ "gun-tabak": {
+  "value": "menu",
+  "en": "Today's menu must be announced once the network is up.",
+  "tr": "Günün menüsü ağ açılınca duyurulur."
+ },
+ "isim-kapi": {
+  "value": "debian.org",
+  "en": "The name gate asks where Debian lives.",
+  "tr": "İsim kapısı Debian'ın adresini sorar."
+ },
+ "iz-garaj": {
+  "value": "3000",
+  "en": "The garage needs a door for its tracker on port 3000.",
+  "tr": "Garajın iz sürücüsü 3000 numaralı kapıyı ister."
+ },
+ "kapiya-tabak": {
+  "value": "figlet",
+  "en": "The restaurant wants a sign in big letters.",
+  "tr": "Lokanta büyük harfli bir tabela ister."
+ },
+ "kisa-yol": {
+  "value": "yol",
+  "en": "Leave a note on the server through the short road.",
+  "tr": "Kısa yoldan sunucuya bir not bırak."
+ },
+ "komut-avlu": {
+  "value": "komut",
+  "en": "Leave a command note in the yard over SSH.",
+  "tr": "SSH ile avluya bir komut notu bırak."
+ },
+ "kuzey-pazar": {
+  "value": "kuzey",
+  "en": "Send the north market's note over SSH.",
+  "tr": "Kuzey pazarının notunu SSH ile gönder."
+ },
+ "log-avlu": {
+  "value": "kayit",
+  "en": "The log yard says it is taking records at every boot.",
+  "tr": "Log avlusu her açılışta kayda başladığını söyler."
+ },
+ "mavi-kapi": {
+  "value": "Asia/Tokyo JST",
+  "en": "The blue gate has a guest arriving from Tokyo.",
+  "tr": "Mavi kapıya Tokyo'dan konuk geliyor."
+ },
+ "mavi-raf": {
+  "value": "koli",
+  "en": "The blue shelf counts parcels once the network is up.",
+  "tr": "Mavi raf ağ açılınca kolileri sayar."
+ },
+ "net-kapi": {
+  "value": "kernel.org",
+  "en": "The net gate asks where the Linux kernel lives.",
+  "tr": "Net kapısı Linux çekirdeğinin adresini sorar."
+ },
+ "oda-servis": {
+  "value": "Asia/Kolkata IST",
+  "en": "Room service takes a call from a guest in Delhi.",
+  "tr": "Oda servisi Delhi'deki konuktan sipariş alıyor."
+ },
+ "paket-avlu": {
+  "value": "ncdu",
+  "en": "The parcel yard wants to see what takes up space.",
+  "tr": "Paket avlusu neyin yer kapladığını görmek ister."
+ },
+ "pazar-sepeti": {
+  "value": "siparis",
+  "en": "The marketplace opens for orders at every boot.",
+  "tr": "Pazar her açılışta siparişe açılır."
+ },
+ "posta-kulesi": {
+  "value": "mektup",
+  "en": "The mail tower calls for letters at every boot.",
+  "tr": "Posta kulesi her açılışta mektup çağırır."
+ },
+ "saat-kulesi": {
+  "value": "America/New_York EST",
+  "en": "The clock tower shows New York on its second face.",
+  "tr": "Saat kulesinin ikinci yüzü New York'u gösterir."
+ },
+ "sari-serit": {
+  "value": "trafik",
+  "en": "The yellow lane starts watching traffic at every boot.",
+  "tr": "Sarı şerit her açılışta trafiği izlemeye başlar."
+ },
+ "serit-cagir": {
+  "value": "github.com",
+  "en": "The driver needs the address of the code garage.",
+  "tr": "Sürücü kod garajının adresini ister."
+ },
+ "sessiz-hat": {
+  "value": "sessiz",
+  "en": "The quiet line whispers only after the network is up.",
+  "tr": "Sessiz hat yalnız ağ açılınca fısıldar."
+ },
+ "tek-raf": {
+  "value": "5432",
+  "en": "The single shelf has a database behind door 5432.",
+  "tr": "Tek rafın veritabanı 5432 numaralı kapıda."
+ },
+ "uc-kapi": {
+  "value": "ubuntu.com",
+  "en": "Three gates, one question: where is Ubuntu?",
+  "tr": "Üç kapı, tek soru: Ubuntu nerede?"
+ },
+ "uzak-masa": {
+  "value": "masa",
+  "en": "Reach the remote desk and leave your note on it.",
+  "tr": "Uzak masaya bağlan ve notunu bırak."
+ },
+ "uzak-raf": {
+  "value": "raf",
+  "en": "Put a note on the far shelf over SSH.",
+  "tr": "Uzak rafa SSH ile bir not koy."
+ },
+ "vitrin-kapi": {
+  "value": "cowsay",
+  "en": "The shop window wants a talking cow.",
+  "tr": "Vitrin konuşan bir inek ister."
+ },
+ "yavas-saat": {
+  "value": "Africa/Cairo EET",
+  "en": "The slow clock checks itself against Cairo.",
+  "tr": "Yavaş saat kendini Kahire ile karşılaştırır."
+ },
+ "yedek-sandik": {
+  "value": "zip",
+  "en": "The backup chest needs a tool that packs files.",
+  "tr": "Yedek sandığı dosya paketleyen bir araç ister."
+ },
+ "yesil-hat": {
+  "value": "8443",
+  "en": "The green line serves securely on door 8443.",
+  "tr": "Yeşil hat 8443 numaralı kapıdan güvenli hizmet verir."
+ },
+ "yesil-kilit": {
+  "value": "2222",
+  "en": "The green lock keeps a spare door on 2222.",
+  "tr": "Yeşil kilidin 2222 numaralı yedek kapısı var."
+ }
+}

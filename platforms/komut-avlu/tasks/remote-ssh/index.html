@@ -33,25 +33,63 @@ pre { background: #ffffff; border: 2px solid #1f4e79; padding: 10px; overflow-x:
 <li>Güvenlik odası log, mod 750</li>
 <li>Veritabanı odası data, mod 770</li>
 </ul>
+<!-- steps -->
+<div class="en">
+<h2 class="en">1. Guess</h2>
+<p class="en">Run <code>python3 scripts/predict.py komut-avlu &lt;student-no&gt;</code>, answer <code>predict.txt</code>, run it again.</p>
+<h2 class="en">2. Build</h2>
+<p class="en">Write <code>apply.sh</code> (the three rooms) and run it on your server with <code>sudo bash apply.sh</code>.</p>
+<h2 class="en">3. Mission</h2>
+<p class="en">Leave a command note in the yard over SSH.</p>
+<p class="en"><code>task.sh</code> holds these commands, one per line:</p>
+<pre>ssh ubuntu@ip
+echo $SSH_CONNECTION
+echo komut &gt; komut-avlu.txt
+cat komut-avlu.txt</pre>
+<h2 class="en">4. Break and fix</h2>
+<p class="en">Lock your <code>log/</code> door so that even its owner is refused, then open it again.</p>
+<p class="en">Write one sentence in <code>why.txt</code>, in your own words: why was it refused, or why did it stop, and what fixed it?</p>
 <h2 class="en">What to submit</h2>
+<p class="en">In <code>platforms/komut-avlu/students/&lt;student-no&gt;/</code>: <code>predict.txt</code>, <code>predict.svg</code>, <code>apply.sh</code>, <code>task.sh</code>, <code>why.txt</code> and <code>output.txt</code>.</p>
+<p class="en"><code>output.txt</code> is one recording of these, on your own server:</p>
+</div>
+<div class="tr" hidden>
+<h2 class="tr" hidden>1. Tahmin</h2>
+<p class="tr" hidden><code>python3 scripts/predict.py komut-avlu &lt;numara&gt;</code> çalıştır, <code>predict.txt</code> dosyasını cevapla, tekrar çalıştır.</p>
+<h2 class="tr" hidden>2. Kur</h2>
+<p class="tr" hidden><code>apply.sh</code> (üç oda) yaz ve sunucunda <code>sudo bash apply.sh</code> ile çalıştır.</p>
+<h2 class="tr" hidden>3. Görev</h2>
+<p class="tr" hidden>SSH ile avluya bir komut notu bırak.</p>
+<p class="tr" hidden><code>task.sh</code> şu komutları her satırda bir tane içerir:</p>
+<pre>ssh ubuntu@ip
+echo $SSH_CONNECTION
+echo komut &gt; komut-avlu.txt
+cat komut-avlu.txt</pre>
+<h2 class="tr" hidden>4. Boz ve düzelt</h2>
+<p class="tr" hidden><code>log/</code> kapını sahibi bile giremeyecek şekilde kilitle, sonra yeniden aç.</p>
+<p class="tr" hidden><code>why.txt</code> içine kendi cümlenle yaz: neden reddedildi ya da durdu, ne düzeltti?</p>
 <h2 class="tr" hidden>Ne teslim edilir</h2>
-<p class="en">Folder: <code>platforms/komut-avlu/students/&lt;student-no&gt;/</code></p>
-<p class="tr" hidden>Klasör: <code>platforms/komut-avlu/students/&lt;numara&gt;/</code></p>
-<ul class="en">
-<li><code>apply.sh</code> sets up the three rooms</li>
-<li><code>task.sh</code> holds the commands below, in this order, one per line</li>
-<li><code>output.txt</code> is what your own server printed for the commands below</li>
-</ul>
-<ul class="tr" hidden>
-<li><code>apply.sh</code> üç odayı kurar</li>
-<li><code>task.sh</code> aşağıdaki komutları bu sırayla, her satırda bir tane içerir</li>
-<li><code>output.txt</code> aşağıdaki komutlarda kendi sunucunun yazdığı çıktıdır</li>
-</ul>
-<pre>echo &lt;student-no&gt; komut-avlu
+<p class="tr" hidden><code>platforms/komut-avlu/students/&lt;numara&gt;/</code> içinde: <code>predict.txt</code>, <code>predict.svg</code>, <code>apply.sh</code>, <code>task.sh</code>, <code>why.txt</code> ve <code>output.txt</code>.</p>
+<p class="tr" hidden><code>output.txt</code> kendi sunucunda bunların tek kaydıdır:</p>
+</div>
+<pre>export SYSTEMD_PAGER=cat
+script output.txt
+echo &lt;student-no&gt; komut-avlu
 date
 hostname
 ssh ubuntu@ip
-echo $SSH_CONNECTION</pre>
+echo $SSH_CONNECTION
+echo komut &gt; komut-avlu.txt
+cat komut-avlu.txt
+exit
+sudo mkdir -p /tmp/komut-avlu/log
+sudo chown komut-avlu-sec:komut-avlu-sec /tmp/komut-avlu/log
+sudo chmod 000 /tmp/komut-avlu/log
+sudo -u komut-avlu-sec ls /tmp/komut-avlu/log
+sudo chmod 750 /tmp/komut-avlu/log
+sudo -u komut-avlu-sec ls -ld /tmp/komut-avlu/log
+exit</pre>
+<!-- /steps -->
 </main>
 <script>
 const key = "platforms-lab-lang";

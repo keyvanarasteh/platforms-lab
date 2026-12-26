@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Stage the static site: a home page and the 36 platforms.
+"""Stage the static site: an app-style home page and the 36 platforms.
+
+Each platform opens as a window on the home page. The window shows the platform
+and task pages themselves, next to short notes on what to hand in (no solutions).
 
   python3 scripts/build-pages.py <output-folder>
 
@@ -13,6 +16,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "scripts" / "site"
+REPO = "https://github.com/keyvanarasteh/platforms-lab"
+REQUIRED = ("pazar-sepeti", "kapiya-tabak", "serit-cagir")
+HARD = ("gece-nobet", "saat-kulesi", "uc-kapi", "yesil-kilit", "uzak-masa")
+SERVICE_TASKS = ("acilis-servisi", "ag-bekle")
 PLATFORM_FILES = ("index.html", "platform.gif", "platform.tr.gif", "logo.png", "cover.png")
 TASK_FILES = ("index.html", "gorev.gif", "gorev.tr.gif")
 
@@ -22,13 +30,89 @@ def name_of(platform: Path) -> str:
 
 
 def add_links(page: Path, links: str) -> None:
+    """Add the site links and the window mode to a staged copy of a page."""
     text = page.read_text(encoding="utf-8")
     assert "</main>" in text, page
-    page.write_text(text.replace("</main>", links + "</main>"), encoding="utf-8")
+    window = (SITE / "window.html").read_text(encoding="utf-8")
+    text = text.replace("</main>", f'<div class="site-link">{links}</div></main>')
+    page.write_text(text + window, encoding="utf-8")
 
 
 def both(href: str, en: str, tr: str) -> str:
     return f'<p><a class="en" href="{href}">{en}</a><a class="tr" href="{href}" hidden>{tr}</a></p>\n'
+
+
+def t(en: str, tr: str, tag: str = "span") -> str:
+    return f'<{tag} class="en">{en}</{tag}><{tag} class="tr" hidden>{tr}</{tag}>'
+
+
+def rows(*items: tuple[str, str]) -> str:
+    return '<div class="card">' + "".join(f"<div>{t(en, tr)}</div>" for en, tr in items) + "</div>"
+
+
+def panes(slug: str, task: str) -> list[tuple]:
+    """(key, English title, Turkish title, colour, glyph, body, shows a page)."""
+    base = f"platforms/{slug}"
+    mine = f"platforms/{slug}/students/&lt;student-no&gt;/"
+
+    def frame(path: str, title: str) -> str:
+        return f'<iframe title="{title}" data-src="{path}"></iframe>'
+
+    out = [
+        ("about", "About", "Hakkında", "#8e8e93", "i", frame(f"{base}/index.html", "Platform"), True),
+        ("task", "Task", "Görev", "#2f66f6", "✓", frame(f"{base}/tasks/{task}/index.html", "Task"), True),
+    ]
+    if slug in REQUIRED:
+        out.append(("predict", "Door prediction", "Kapı tahmini", "#af52de", "?", rows(
+            ("Do this before you write <code>apply.sh</code>.", "Bunu <code>apply.sh</code> yazmadan önce yap."),
+            (f"From the repository root run <code>python3 scripts/predict.py {slug} &lt;student-no&gt;</code>.", f"Depo kökünde <code>python3 scripts/predict.py {slug} &lt;numara&gt;</code> çalıştır."),
+            ("Answer the nine lines in <code>predict.txt</code>, then run it again to draw <code>predict.svg</code>.", "Dokuz satırı <code>predict.txt</code> içinde cevapla, sonra tekrar çalıştır: <code>predict.svg</code> çizilir."),
+        ), False))
+    out.append(("rooms", "Rooms", "Odalar", "#34a853", "⌂", rows(
+        (f"Write <code>apply.sh</code> in <code>{mine}</code>.", f"<code>{mine}</code> içinde <code>apply.sh</code> yaz."),
+        (f"<code>app/</code> belongs to <code>{slug}-dev</code>, mode 770.", f"<code>app/</code> <code>{slug}-dev</code> grubunundur, mod 770."),
+        (f"<code>log/</code> belongs to <code>{slug}-sec</code>, mode 750.", f"<code>log/</code> <code>{slug}-sec</code> grubunundur, mod 750."),
+        (f"<code>data/</code> belongs to <code>{slug}-db</code>, mode 770.", f"<code>data/</code> <code>{slug}-db</code> grubunundur, mod 770."),
+        (f'One command per line. Read the <a href="{REPO}/blob/master/permissions-SKILL.md" target="_blank" rel="noopener">permissions page</a>.', f'Her satırda bir komut. <a href="{REPO}/blob/master/permissions-SKILL.md" target="_blank" rel="noopener">İzin sayfasını</a> oku.'),
+    ), False))
+    if task in SERVICE_TASKS:
+        out.append(("program", "Program", "Program", "#ff9500", "{}", rows(
+            (f"Write <code>{slug}.py</code>.", f"<code>{slug}.py</code> yaz."),
+            ("It prints <code>ayakta &lt;student-no&gt;</code>, with your number in the file.", "<code>ayakta &lt;numara&gt;</code> yazdırır; numaran dosyanın içinde geçer."),
+        ), False))
+        unit = [
+            (f"Write <code>{slug}.service</code>.", f"<code>{slug}.service</code> yaz."),
+            ("<code>ExecStart</code> runs your program.", "<code>ExecStart</code> programını çalıştırır."),
+            ("It is wanted by <code>multi-user.target</code>, so it starts at boot.", "<code>multi-user.target</code> ister; açılışta başlar."),
+        ]
+        if task == "ag-bekle":
+            unit.append(("It comes after <code>network-online.target</code> and also wants it.", "<code>network-online.target</code> sonrasında başlar ve onu ister."))
+        out.append(("service", "Service", "Servis", "#ff6b35", "⚙", rows(*unit), False))
+    else:
+        out.append(("commands", "Commands", "Komutlar", "#ff9500", "›_", rows(
+            ("Write <code>task.sh</code>: the commands on the Task page, in that order, one per line.", "<code>task.sh</code> yaz: Görev sayfasındaki komutlar, aynı sırayla, her satırda bir tane."),
+            ("Run them one at a time on your own server.", "Kendi sunucunda tek tek çalıştır."),
+        ), False))
+    capture = ('<pre>export SYSTEMD_PAGER=cat\nscript output.txt</pre>')
+    out.append(("output", "Output", "Çıktı", "#00a3bf", "≡",
+        rows(("Start recording.", "Kaydı başlat.")) + capture
+        + rows(("Run the commands on the Task page, then type <code>exit</code>.", "Görev sayfasındaki komutları çalıştır, sonra <code>exit</code> yaz."),
+               ("It must be your own server. Identical outputs are marked as copies.", "Kendi sunucun olmalı. Aynı çıktılar kopya işaretlenir.")), False))
+    out.append(("submit", "Hand in", "Teslim", "#ff3b30", "↑",
+        rows((f"At least one commit starts with <code>{slug}:</code> and touches no other platform’s student folder.", f"En az bir commit <code>{slug}:</code> ile başlar ve başka platformun öğrenci klasörüne dokunmaz."),
+             ("Open the pull request against <code>master</code> of your own fork.", "Pull request’i kendi fork’unun <code>master</code> dalına aç.")), False))
+    return out
+
+
+def window(slug: str, name: str, task: str) -> str:
+    side, heads, body = "", "", ""
+    for n, (key, en, tr, colour, glyph, content, is_page) in enumerate(panes(slug, task)):
+        on, hidden = (' class="on"', "") if n == 0 else ("", " hidden")
+        side += f'<button type="button" data-pane="{key}"{on}><i style="background:{colour}">{glyph}</i>{t(en, tr)}</button>'
+        heads += f'<span data-pane="{key}"{'' if n == 0 else ' style="display:none"'}>{t(en, tr)}</span>'
+        body += f'<section data-pane="{key}"{' class="page"' if is_page else ''}{hidden}>{content}</section>'
+    return (f'<dialog id="{slug}" aria-label="{name}"><aside><div class="lights"><form method="dialog"><button aria-label="Close"></button></form><i></i><i></i></div>{side}</aside>'
+            f"<article><h2>{heads}</h2>{body}</article></dialog>\n")
 
 
 def main() -> int:
@@ -41,7 +125,7 @@ def main() -> int:
         return 1
     out.mkdir(parents=True, exist_ok=True)
 
-    cards = []
+    icons, windows = {}, ""
     for platform in sorted(p for p in (ROOT / "platforms").iterdir() if p.is_dir()):
         dest = out / "platforms" / platform.name
         dest.mkdir(parents=True)
@@ -55,41 +139,36 @@ def main() -> int:
             links += both(f"tasks/{task.name}/", "Open the task", "Görevi aç")
             add_links(dest / "tasks" / task.name / "index.html", both("../../", "Back to the platform", "Platforma dön"))
         add_links(dest / "index.html", links + both("../../", "All platforms", "Tüm platformlar"))
-        name = html.escape(name_of(platform))
-        cards.append(f'<a class="card" href="platforms/{platform.name}/"><img src="platforms/{platform.name}/logo.png" alt="" loading="lazy"><span>{name}</span></a>')
+        slug, name = platform.name, html.escape(name_of(platform))
+        task = next(t.name for t in (platform / "tasks").iterdir() if t.is_dir())
+        icons[slug] = f'<button type="button" class="app" data-open="{slug}"><img src="platforms/{slug}/logo.png" alt="" loading="lazy"><span>{name}</span></button>'
+        windows += window(slug, name, task)
 
-    # Same style and EN | TR switch as the platform pages.
-    sample = (ROOT / "platforms" / "pazar-sepeti" / "index.html").read_text(encoding="utf-8")
-    style = re.search(r"<style>(.*?)</style>", sample, re.S).group(1)
-    script = re.search(r"<script>.*?</script>", sample, re.S).group(0)
+    groups = (
+        ("Required", "Zorunlu", REQUIRED),
+        ("Optional, harder", "İsteğe bağlı, zor", HARD),
+        ("More platforms", "Diğer platformlar", tuple(s for s in icons if s not in REQUIRED + HARD)),
+    )
+    grid = "".join(f'<h1>{t(en, tr)}</h1><div class="grid">{"".join(icons[s] for s in slugs)}</div>' for en, tr, slugs in groups)
+    css = (SITE / "home.css").read_text(encoding="utf-8")
+    script = (SITE / "home.js").read_text(encoding="utf-8")
     (out / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>platforms-lab</title>
-<style>{style}
-.grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }}
-.card {{ display: block; text-align: center; text-decoration: none; color: inherit; background: #ffffff; border: 2px solid #1f4e79; padding: 8px; }}
-.card img {{ border: 0; width: 100%; }}
-</style>
-<main>
-<nav>
-<button type="button" data-set="en" aria-pressed="true">EN</button>
-<button type="button" data-set="tr" aria-pressed="false">TR</button>
-</nav>
-<h1>platforms-lab</h1>
-<p class="en">One Ubuntu server, thirty-six platforms. Open Source Operating Systems (MYO203).</p>
-<p class="tr" hidden>Tek Ubuntu sunucusu, otuz altı platform. Açık Kaynak İşletim Sistemleri (MYO203).</p>
-<div class="grid">
-{chr(10).join(cards)}
-</div>
-<p><a href="LICENSE">Apache License 2.0</a></p>
-</main>
-{script}
+<style>
+{css}</style>
+<div class="bar"><b>platforms-lab</b><a href="{REPO}">GitHub</a><a href="LICENSE">{t("License", "Lisans")}</a>
+<span class="space">{t("Deadline 30.12.2026 23:59", "Son teslim 30.12.2026 23:59")}</span>
+<span><button type="button" data-set="en">EN</button><button type="button" data-set="tr">TR</button></span></div>
+<main>{grid}</main>
+{windows}<script>
+{script}</script>
 """, encoding="utf-8")
     shutil.copy(ROOT / "LICENSE", out / "LICENSE")
     (out / ".nojekyll").touch()
-    print(f"staged {len(cards)} platforms in {out}")
+    print(f"staged {len(icons)} platforms in {out}")
     return 0
 
 

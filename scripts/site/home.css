@@ -1,0 +1,180 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; }
+[hidden] { display: none !important; }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: #14324f;
+  color: #fff;
+  font: 0.9375rem/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, #14324f, #2d4a7a 55%, #5b4b8a);
+  pointer-events: none;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: #8ab8ff; }
+:focus-visible { outline: 2px solid #5e9eff; outline-offset: 2px; }
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 7px 16px;
+  font-size: 0.875rem;
+  background: rgba(20, 20, 28, .65);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.bar b { font-weight: 600; letter-spacing: -0.01em; }
+.bar .space { margin-left: auto; opacity: .85; }
+.bar button { background: none; border: 0; border-radius: 6px; padding: 2px 8px; transition: background-color .12s ease; }
+.bar button[aria-pressed="true"] { background: #2f66f6; font-weight: 600; }
+main { max-width: 900px; margin: 0 auto; padding: 4px 16px 40px; }
+h1 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; margin: 28px 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 20px 8px; }
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  padding: 4px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.app img {
+  width: 72px;
+  height: 72px;
+  border-radius: 17px;
+  corner-shape: squircle;
+  background: #f1f2f4;
+  outline: 1px solid rgba(255, 255, 255, .12);
+  outline-offset: -1px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .35);
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transition: box-shadow .18s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app img {
+    transition: transform .18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .18s ease;
+  }
+  @media (hover: hover) {
+    .app:hover img {
+      transform: scale(1.06) translateZ(0);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, .45);
+    }
+  }
+  .app:active img { transform: scale(0.96) translateZ(0); }
+}
+dialog {
+  width: min(900px, 96vw);
+  height: min(680px, 92vh);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 14px;
+  corner-shape: squircle;
+  overflow: clip;
+  isolation: isolate;
+  overscroll-behavior: contain;
+  background: #1e1e1f;
+  color: #f2f2f7;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: .18s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog { transform: scale(0.96); }
+}
+dialog[open] { display: flex; }
+dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+  @starting-style { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open]:where(:not([data-closing])) {
+    transform: scale(1);
+    @starting-style { transform: scale(0.96); }
+  }
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: .18s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+dialog[open]:where(:not([data-closing]))::backdrop {
+  background: rgba(0, 0, 0, .42);
+  @starting-style { background: rgba(0, 0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog, dialog::backdrop { transition-duration: .1s; }
+}
+aside { width: 200px; flex: none; background: #28282a; border-right: 1px solid #38383a; padding: 14px 10px; overflow: auto; overscroll-behavior: contain; }
+.lights { display: flex; gap: 8px; padding: 0 6px 16px; }
+.lights form { margin: 0; display: flex; }
+.lights button, .lights i { width: 12px; height: 12px; border: 0; border-radius: 50%; padding: 0; background: #ff5f57; }
+.lights button { position: relative; }
+.lights button::after { content: ""; position: absolute; inset: -8px; }
+.lights i { background: #febc2e; }
+.lights i + i { background: #28c840; }
+aside > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 6px 8px;
+  margin-bottom: 2px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  transition: background-color .12s ease;
+}
+@media (hover: hover) {
+  aside > button:not(.on):hover { background: rgba(255, 255, 255, .08); }
+}
+aside > button.on { background: #2f66f6; font-weight: 600; }
+aside > button i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font: 700 0.75rem/1 ui-monospace, "SF Mono", Menlo, monospace; color: #fff; flex: none; }
+article { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+article h2 { font-size: 1rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; margin: 0; padding: 14px 22px 12px; }
+section { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 22px 22px; }
+section.page { padding: 0; }
+iframe { display: block; width: 100%; height: 100%; border: 0; }
+.card { background: #2a2a2c; border-radius: 10px; overflow: hidden; margin: 0 0 10px; }
+.card > div { padding: 11px 14px; border-bottom: 1px solid #3a3a3c; text-wrap: pretty; }
+.card > div:last-child { border: 0; }
+pre { background: #2a2a2c; border-radius: 10px; overflow: hidden; margin: 0 0 10px; padding: 12px 14px; overflow-x: auto; font: 0.8125rem/1.55 ui-monospace, "SF Mono", Menlo, monospace; }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  dialog[open] { flex-direction: column; }
+  aside { width: auto; display: flex; gap: 4px; border: 0; border-bottom: 1px solid #38383a; padding: 10px; overflow-x: auto; }
+  .lights { padding: 0 8px 0 0; align-items: center; }
+  aside > button { width: auto; white-space: nowrap; }
+  article { min-height: 0; }
+}

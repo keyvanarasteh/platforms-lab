@@ -39,11 +39,14 @@ Each platform has `index.html`, `platform.gif` (English), and `platform.tr.gif`.
 
 ## What you do
 
-1. Fork this repository and protect `master` in your fork: pull request required, no direct push, no force push, `ci` must pass.
-2. Do the three required platforms: [PazarSepeti](platforms/pazar-sepeti/), [KapıyaTabak](platforms/kapiya-tabak/), [ŞeritÇağır](platforms/serit-cagir/).
-3. Optional, harder: [GeceNöbet](platforms/gece-nobet/), [SaatKulesi](platforms/saat-kulesi/), [ÜçKapı](platforms/uc-kapi/), [YeşilKilit](platforms/yesil-kilit/), [UzakMasa](platforms/uzak-masa/).
-4. Open each platform's task page under `tasks/`. It lists the files and commands.
-5. On the three required platforms, write `predict.txt` before `apply.sh`. `python3 scripts/predict.py <platform> <student-no>` prints the nine lines, then draws `predict.svg`.
+You get **one platform of your own**. Pick a free one and reserve it in the course group before you start. [KısaYol](platforms/kisa-yol/) is the worked example and cannot be reserved.
+
+1. **Guess:** run `python3 scripts/predict.py <platform> <student-no>`, answer `predict.txt`, run it again.
+2. **Build:** write `apply.sh` and run it on your server.
+3. **Mission:** do your platform's own task. Its task page under `tasks/` says what.
+4. **Break and fix:** lock a door or stop your service, open it again, and say why in `why.txt`.
+
+Fork this repository first and protect `master` in your fork: pull request required, no direct push, no force push, `ci` must pass.
 
 In your fork, two GitHub defaults need changing:
 
@@ -57,14 +60,16 @@ Site: <https://keyvanarasteh.github.io/platforms-lab/>
 ## Your folder
 
 ```text
+platforms/<platform>/students/<student-no>/predict.txt, predict.svg
 platforms/<platform>/students/<student-no>/apply.sh
+platforms/<platform>/students/<student-no>/task.sh, or <platform>.py and <platform>.service
+platforms/<platform>/students/<student-no>/why.txt
 platforms/<platform>/students/<student-no>/output.txt
-platforms/<platform>/students/<student-no>/   + the task files on the task page
 ```
 
 `output.txt` must come from your own server. Identical outputs are marked as copies for every student involved.
 
-Each task needs at least one commit in the pull request. The message starts with `<platform>:`. That commit does not touch another platform’s `students/` path.
+Your platform needs at least one commit in the pull request. The message starts with `<platform>:`. That commit does not touch another platform’s `students/` path.
 
 Do not push straight to `master`. The record is `branch-protection.json`.
 
@@ -72,7 +77,7 @@ Grading is not in this repository.
 
 ## Türkçe
 
-Üç zorunlu platformda `apply.sh` dosyasından önce `predict.txt` yazılır. `python3 scripts/predict.py <platform> <numara>` dokuz satırı basar, ikinci çalıştırmada `predict.svg` çizer. `dev`, `sec` ve `db` odanın sahibi değil, o grubun ikinci üyesidir.
+Herkesin **kendi platformu** vardır: boş bir tane seç, başlamadan önce ders grubunda rezerve et. KısaYol örnek çözümdür, rezerve edilemez. Dört adım: tahmin et, kur, platformunun görevini yap, boz ve düzelt. `predict` sorularında `dev`, `sec` ve `db` odanın sahibi değil, o grubun ikinci üyesidir.
 
 ## Platforms
 
@@ -119,7 +124,7 @@ Grading is not in this repository.
 
 Bu depo yalnız Açık Kaynak İşletim Sistemleri (MYO203) içindir. Sayfalar İngilizce açılır. EN | TR düğmesi Türkçeye geçer. 36 platform `platforms/` altındadır. Not scripti bu depoda değildir.
 
-Depoyu forkla ve kendi `master` dalını koru. Fork’ta Actions sekmesinden Actions’ı aç. Pull Request açarken hedef depo olarak bu depoyu değil kendi fork’unu seç. Son tarih: 30.12.2026 Çarşamba 23:59. Üç platform zorunludur: PazarSepeti, KapıyaTabak, ŞeritÇağır. GeceNöbet, SaatKulesi, ÜçKapı, YeşilKilit ve UzakMasa isteğe bağlı zor görevlerdir. Teslim edilecek dosyalar her görev sayfasındadır. `output.txt` kendi sunucundan alınır; aynı çıktıyı veren herkes kopya işaretlenir.
+Depoyu forkla ve kendi `master` dalını koru. Fork’ta Actions sekmesinden Actions’ı aç. Pull Request açarken hedef depo olarak bu depoyu değil kendi fork’unu seç. Son tarih: 30.12.2026 Çarşamba 23:59. Kişi başı bir platform, dört adım. Teslim edilecek dosyalar platformunun görev sayfasındadır. `output.txt` kendi sunucundan alınır; aynı çıktıyı veren herkes kopya işaretlenir.
 
 ## Publish the site
 

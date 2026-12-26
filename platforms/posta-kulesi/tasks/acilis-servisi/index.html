@@ -33,28 +33,53 @@ pre { background: #ffffff; border: 2px solid #1f4e79; padding: 10px; overflow-x:
 <li>Güvenlik odası log, mod 750</li>
 <li>Veritabanı odası data, mod 770</li>
 </ul>
+<!-- steps -->
+<div class="en">
+<h2 class="en">1. Guess</h2>
+<p class="en">Run <code>python3 scripts/predict.py posta-kulesi &lt;student-no&gt;</code>, answer <code>predict.txt</code>, run it again.</p>
+<h2 class="en">2. Build</h2>
+<p class="en">Write <code>apply.sh</code> (the three rooms) and run it on your server with <code>sudo bash apply.sh</code>.</p>
+<h2 class="en">3. Mission</h2>
+<p class="en">The mail tower calls for letters at every boot.</p>
+<p class="en"><code>posta-kulesi.py</code> prints <code>ayakta &lt;student-no&gt; mektup</code>; <code>posta-kulesi.service</code> starts it at boot.</p>
+
+<h2 class="en">4. Break and fix</h2>
+<p class="en">Stop your service, see that it is down, start it again.</p>
+<p class="en">Write one sentence in <code>why.txt</code>, in your own words: why was it refused, or why did it stop, and what fixed it?</p>
 <h2 class="en">What to submit</h2>
+<p class="en">In <code>platforms/posta-kulesi/students/&lt;student-no&gt;/</code>: <code>predict.txt</code>, <code>predict.svg</code>, <code>apply.sh</code>, <code>posta-kulesi.py</code>, <code>posta-kulesi.service</code>, <code>why.txt</code> and <code>output.txt</code>.</p>
+<p class="en"><code>output.txt</code> is one recording of these, on your own server:</p>
+</div>
+<div class="tr" hidden>
+<h2 class="tr" hidden>1. Tahmin</h2>
+<p class="tr" hidden><code>python3 scripts/predict.py posta-kulesi &lt;numara&gt;</code> çalıştır, <code>predict.txt</code> dosyasını cevapla, tekrar çalıştır.</p>
+<h2 class="tr" hidden>2. Kur</h2>
+<p class="tr" hidden><code>apply.sh</code> (üç oda) yaz ve sunucunda <code>sudo bash apply.sh</code> ile çalıştır.</p>
+<h2 class="tr" hidden>3. Görev</h2>
+<p class="tr" hidden>Posta kulesi her açılışta mektup çağırır.</p>
+<p class="tr" hidden><code>posta-kulesi.py</code> <code>ayakta &lt;student-no&gt; mektup</code> yazdırır; <code>posta-kulesi.service</code> açılışta başlatır.</p>
+
+<h2 class="tr" hidden>4. Boz ve düzelt</h2>
+<p class="tr" hidden>Servisini durdur, durduğunu gör, yeniden başlat.</p>
+<p class="tr" hidden><code>why.txt</code> içine kendi cümlenle yaz: neden reddedildi ya da durdu, ne düzeltti?</p>
 <h2 class="tr" hidden>Ne teslim edilir</h2>
-<p class="en">Folder: <code>platforms/posta-kulesi/students/&lt;student-no&gt;/</code></p>
-<p class="tr" hidden>Klasör: <code>platforms/posta-kulesi/students/&lt;numara&gt;/</code></p>
-<ul class="en">
-<li><code>apply.sh</code> sets up the three rooms</li>
-<li><code>posta-kulesi.py</code> prints <code>ayakta &lt;student-no&gt;</code></li>
-<li><code>posta-kulesi.service</code> starts it with <code>ExecStart</code> and <code>WantedBy=multi-user.target</code></li>
-<li><code>output.txt</code> is what your own server printed for the commands below</li>
-</ul>
-<ul class="tr" hidden>
-<li><code>apply.sh</code> üç odayı kurar</li>
-<li><code>posta-kulesi.py</code> <code>ayakta &lt;numara&gt;</code> yazar</li>
-<li><code>posta-kulesi.service</code> onu <code>ExecStart</code> ve <code>WantedBy=multi-user.target</code> ile başlatır</li>
-<li><code>output.txt</code> aşağıdaki komutlarda kendi sunucunun yazdığı çıktıdır</li>
-</ul>
-<pre>echo &lt;student-no&gt; posta-kulesi
+<p class="tr" hidden><code>platforms/posta-kulesi/students/&lt;numara&gt;/</code> içinde: <code>predict.txt</code>, <code>predict.svg</code>, <code>apply.sh</code>, <code>posta-kulesi.py</code>, <code>posta-kulesi.service</code>, <code>why.txt</code> ve <code>output.txt</code>.</p>
+<p class="tr" hidden><code>output.txt</code> kendi sunucunda bunların tek kaydıdır:</p>
+</div>
+<pre>export SYSTEMD_PAGER=cat
+script output.txt
+echo &lt;student-no&gt; posta-kulesi
 date
 hostname
 sudo systemctl enable --now posta-kulesi
 systemctl is-enabled posta-kulesi
-journalctl -u posta-kulesi -n 5</pre>
+journalctl -u posta-kulesi -n 5
+sudo systemctl stop posta-kulesi
+systemctl is-active posta-kulesi
+sudo systemctl start posta-kulesi
+systemctl is-active posta-kulesi
+exit</pre>
+<!-- /steps -->
 </main>
 <script>
 const key = "platforms-lab-lang";

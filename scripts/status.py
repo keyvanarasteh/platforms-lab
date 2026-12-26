@@ -3,7 +3,7 @@
 
 The first pull request that adds a student folder for a platform reserves it; a merged one
 makes it ready to use. Reservations asked for in the course group are added to "reserved"
-by hand and are kept. Required platforms are never reserved. Only platform names are written.
+by hand and are kept. The worked example is never reserved. Only platform names are written.
 Needs gh. Run it, read the diff, then commit and deploy.
 """
 import json
@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STATUS = ROOT / "scripts" / "site" / "status.json"
 UPSTREAM = "keyvanarasteh/platforms-lab"
-REQUIRED = {"pazar-sepeti", "kapiya-tabak", "serit-cagir"}
+EXAMPLE = {"kisa-yol"}
 
 
 def gh(path: str, query: str) -> list[str]:
@@ -28,7 +28,7 @@ def merge(status: dict, pulls: list[tuple[bool, list[str]]], known: set[str]) ->
     for merged, files in pulls:
         for name in files:
             found = re.match(r"platforms/([a-z0-9-]+)/students/[^/]+/", name)
-            if found and found[1] in known - REQUIRED:
+            if found and found[1] in known - EXAMPLE:
                 (ready if merged else reserved).add(found[1])
     return {"ready": sorted(ready), "reserved": sorted(reserved - ready)}
 

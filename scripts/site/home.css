@@ -183,3 +183,9 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; 
 .watch { margin-top: 6px; padding: 5px 12px; border: 0; border-radius: 8px; background: #48484a; }
 .video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; margin: 0 0 10px; }
 .video.soon { display: grid; place-items: center; background: #2a2a2c; color: #aeaeb2; }
+.label { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 0.8125rem; letter-spacing: .04em; text-transform: uppercase; }
+.label.ready { background: linear-gradient(90deg, #1f9d55, #34c3a0); }
+.label.reserved { background: linear-gradient(90deg, #c9720a, #e8a33d); }
+.note { margin: -4px 0 12px; font-size: 0.8125rem; opacity: .75; }
+.app.taken img { filter: saturate(.35); opacity: .75; }
+.app em { margin-top: -3px; padding: 0 8px; border: 1px solid #e8a33d; border-radius: 999px; font-style: normal; font-size: 0.6875rem; color: #ffd08a; }

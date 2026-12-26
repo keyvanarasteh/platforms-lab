@@ -27,8 +27,20 @@ for topic in topics:
         assert (task / "gorev.tr.gif").stat().st_size > 1000
 print(f"ok {len(topics)} platforms")
 PY
-if compgen -G "$root/platforms/*/students/*/apply.sh" > /dev/null; then
-  for f in "$root"/platforms/*/students/*/apply.sh; do
-    bash -n "$f"
-  done
+# In a pull request (BASE_SHA set) only the files it changes are checked, so one
+# broken file already on master cannot block everyone else.
+if [ -n "${BASE_SHA:-}" ]; then
+  changed=$(git -C "$root" diff --name-only --no-renames "$BASE_SHA"...HEAD)
+  mine=$(printf '%s\n' "$changed" | grep -E '^platforms/[^/]+/students/' || true)
+  other=$(printf '%s\n' "$changed" | grep -vE '^platforms/[^/]+/students/' || true)
+  if [ -n "$mine" ]; then
+    [ -z "$other" ] || { echo "a student pull request may change only students/ folders:"; echo "$other"; exit 1; }
+    [ "$(printf '%s\n' "$mine" | cut -d/ -f4 | sort -u | wc -l)" -eq 1 ] || { echo "one student number per pull request"; exit 1; }
+  fi
+  files=$(printf '%s\n' "$mine" | grep '/apply\.sh$' || true)
+else
+  files=$(cd "$root" && ls platforms/*/students/*/apply.sh 2>/dev/null || true)
 fi
+for f in $files; do
+  [ ! -f "$root/$f" ] || bash -n "$root/$f"
+done

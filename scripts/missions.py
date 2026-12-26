@@ -75,6 +75,26 @@ def break_lines(slug: str) -> list[tuple[str, str]]:
              f"<code>{room}/</code> kapını sahibi bile giremeyecek şekilde kilitle, sonra yeniden aç.")]
 
 
+WHY_JOB = {
+    "acilis-servisi": ("A shop that does not come back when the machine boots is closed in the morning.", "Makine açılınca geri gelmeyen dükkân, sabah kapalıdır."),
+    "ag-bekle": ("The night guard cannot report before the network is up.", "Gece nöbetçisi ağ açılmadan rapor veremez."),
+    "apt-sira": ("Installing from yesterday's list fetches the old package. Update the list first.", "Dünün listesinden kurmak eski paketi getirir. Önce liste yenilenir."),
+    "saat-apt": ("A wrong clock stamps the install at the wrong hour. Set the clock first.", "Yanlış saat, kurulumu yanlış saate yazar. Önce saat."),
+    "dns-ssh": ("A name is not an address. Look the name up, then ask the SSH service.", "Ad, adres değildir. Önce ad çözülür, sonra SSH servisine bakılır."),
+    "okul-dns": ("The school's resolver and a public name are not the same door.", "Okulun çözümleyicisi ile dışarıdaki ad aynı kapı değildir."),
+    "remote-ssh": ("A remote door does not open until it is accepted. Read the script before you run it. Your own server, reached by a key you already set, is a different door.", "Uzak kapı kabul edilmeden açılmaz. Betiği çalıştırmadan oku. Önceden kurduğun anahtarla kendi sunucuna girmen ayrı kapıdır."),
+    "ufw-deneme": ("Switching the wall off is a trial, not the lasting setup. SSH stays up so you are not locked out.", "Duvarı kapatmak denemedir, kalıcı hal değildir. SSH açık kalır; kapıda kalmayasın."),
+}
+
+QUESTION = ("Question: who may enter, and who may write?",
+            "Soru: kim girer, kim yazar?")
+
+ROOMS_BLOCK = """<!-- rooms -->
+<p class="en">Why three rooms: software works in its own room, the security notebook can be read and must not be scribbled in, and the database has its own drawer. The guard at the lobby and the lock on the room are two different things.</p>
+<p class="tr" hidden>Üç oda neden var: yazılım kendi odasında çalışır, güvenlik defteri okunur ama karalanmaz, veritabanının kendi çekmecesi vardır. Holdaki görevli ile odanın kilidi ayrı şeydir.</p>
+<!-- /rooms -->
+"""
+
 WHY = ("Write one sentence in <code>why.txt</code>, in your own words: why was it refused, or why did it stop, and what fixed it?",
        "<code>why.txt</code> içine kendi cümlenle yaz: neden reddedildi ya da durdu, ne düzeltti?")
 
@@ -93,6 +113,9 @@ def block(slug: str) -> str:
         folder = f"platforms/{slug}/students/{'&lt;student-no&gt;' if lang == 'en' else '&lt;numara&gt;'}/"
         out.append("\n".join([
             f'<div class="{lang}"{hidden}>',
+            h("Why this job", "Bu iş neden"),
+            p(WHY_JOB[task_of(slug)]),
+            p(QUESTION),
             h("1. Guess", "1. Tahmin"),
             p((f"Run <code>python3 scripts/predict.py {slug} &lt;student-no&gt;</code>, answer <code>predict.txt</code>, run it again.",
                f"<code>python3 scripts/predict.py {slug} &lt;numara&gt;</code> çalıştır, <code>predict.txt</code> dosyasını cevapla, tekrar çalıştır.")),
@@ -136,7 +159,17 @@ def rewrite(slug: str) -> None:
     page.write_text(text[:start] + block(slug) + text[end:], encoding="utf-8")
 
 
+def rooms(slug: str) -> None:
+    """Put the three-room question on the platform page, once, above its picture."""
+    page = ROOT / "platforms" / slug / "index.html"
+    text = page.read_text(encoding="utf-8")
+    if "<!-- rooms -->" not in text:
+        assert '<img src="platform.gif"' in text, slug
+        page.write_text(text.replace('<img src="platform.gif"', ROOMS_BLOCK + '<img src="platform.gif"', 1), encoding="utf-8")
+
+
 if __name__ == "__main__":
     for name in DATA:
         rewrite(name)
+        rooms(name)
     print(f"rewrote {len(DATA)} task pages")

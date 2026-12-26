@@ -82,7 +82,7 @@ def svg(number: str, text: str) -> str:
         wrong = guess != real
         begin = f"{index * 1.6}s"
         color = "#1f4e79"
-        door = "#1f4e79" if real == "ALLOW" else "#dddddd"
+        door = "#1f4e79" if guess == "ALLOW" else "#dddddd"  # the guess, so the picture does not give the answer away
         end = 1 if index == 8 else 0
         parts.append(
             f'<g opacity="0"><animate attributeName="opacity" values="0;1;1;{end}" keyTimes="0;0.08;0.85;1" '
@@ -92,7 +92,6 @@ def svg(number: str, text: str) -> str:
             f'<circle cx="70" cy="110" r="16" fill="{color}">'
             f'<animate attributeName="cx" values="70;250" dur="1.6s" begin="{begin}" fill="freeze"/></circle>'
             f'<rect x="300" y="70" width="70" height="90" fill="{door}" rx="4"/>'
-            f'<text x="390" y="120" fill="{color}" font-size="16" font-family="Segoe UI,Helvetica,Arial,sans-serif">{real}</text>'
             + (
                 f'<rect x="0" y="0" width="640" height="180" fill="#ff0000" opacity="0">'
                 f'<animate attributeName="opacity" values="0;0.35;0" dur="1.6s" begin="{begin}" fill="freeze"/></rect>'
@@ -123,11 +122,9 @@ def main() -> int:
             print(line(*item) + ":")
         return 0
     text = source.read_text(encoding="utf-8", errors="replace")
-    correct, notes = score(number, text)
+    correct, _ = score(number, text)
     (folder / "predict.svg").write_text(svg(number, text), encoding="utf-8")
     print(f"predict {correct}/9")
-    for note in notes:
-        print(note)
     print(folder / "predict.svg")
     return 0
 

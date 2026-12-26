@@ -11,7 +11,7 @@
     ["Check the owners and modes with <code>ls -l</code>.", "Sahipleri ve modları <code>ls -l</code> ile kontrol et."]]},
   {"id": "output", "youtube": "", "en": "Task and output", "tr": "Görev ve çıktı", "steps": [
     ["Write the task files.", "Görev dosyalarını yaz."],
-    ["Record with <code>script output.txt</code>, run the commands, type <code>exit</code>.", "<code>script output.txt</code> ile kaydet, komutları çalıştır, <code>exit</code> yaz."]]},
+    ["Record with <code>script output.txt</code>, run the commands, type <code>exit</code>. If you connected with <code>ssh</code>, type it twice.", "<code>script output.txt</code> ile kaydet, komutları çalıştır, <code>exit</code> yaz. <code>ssh</code> ile bağlandıysan iki kez yaz."]]},
   {"id": "hand-in", "youtube": "", "en": "Hand in", "tr": "Teslim", "steps": [
     ["Commit on a branch; the message starts with the platform name.", "Bir dalda commit at; mesaj platform adıyla başlar."],
     ["Open the pull request against your own fork and merge when <code>ci</code> passes.", "Pull request’i kendi fork’una aç, <code>ci</code> geçince birleştir."]]},

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaatKulesi</title>
+<style>
+body { margin: 0; background: #f3f7fb; color: #1f4e79; font: 16px/1.45 Segoe UI, Helvetica, Arial, sans-serif; }
+main { max-width: 680px; margin: 28px auto; padding: 0 16px 32px; }
+nav { display: flex; gap: 8px; margin: 0 0 12px; }
+button { border: 2px solid #1f4e79; background: #ffffff; color: #1f4e79; font: inherit; padding: 4px 10px; cursor: pointer; }
+button[aria-pressed="true"] { background: #1f4e79; color: #ffffff; }
+img { width: 100%; height: auto; background: #ffffff; border: 2px solid #1f4e79; }
+ul { padding-left: 18px; }
+[hidden] { display: none !important; }
+</style>
+<main>
+<nav>
+<button type="button" data-set="en" aria-pressed="true">EN</button>
+<button type="button" data-set="tr" aria-pressed="false">TR</button>
+</nav>
+<h1>SaatKulesi</h1>
+<p class="en">Optional clock tower. Three rooms: software, security, database.</p>
+<p class="tr" hidden>İsteğe bağlı saat kulesi. Üç oda vardır: yazılım, güvenlik, veritabanı.</p>
+<!-- rooms -->
+<p class="en">Why three rooms: software works in its own room, the security notebook can be read and must not be scribbled in, and the database has its own drawer. The guard at the lobby and the lock on the room are two different things.</p>
+<p class="tr" hidden>Üç oda neden var: yazılım kendi odasında çalışır, güvenlik defteri okunur ama karalanmaz, veritabanının kendi çekmecesi vardır. Holdaki görevli ile odanın kilidi ayrı şeydir.</p>
+<!-- /rooms -->
+<img src="platform.gif" data-en="platform.gif" data-tr="platform.tr.gif" alt="SaatKulesi">
+<ul class="en">
+<li>Software room app, mode 770</li>
+<li>Security room log, mode 750</li>
+<li>Database room data, mode 770</li>
+</ul>
+<ul class="tr" hidden>
+<li>Yazılım odası app, mod 770</li>
+<li>Güvenlik odası log, mod 750</li>
+<li>Veritabanı odası data, mod 770</li>
+</ul>
+<div class="site-link"><p><a class="en" href="tasks/saat-apt/">Open the task</a><a class="tr" href="tasks/saat-apt/" hidden>Görevi aç</a></p>
+<p><a class="en" href="../../">All platforms</a><a class="tr" href="../../" hidden>Tüm platformlar</a></p>
+</div></main>
+<script>
+const key = "platforms-lab-lang";
+function setLang(lang) {
+  const tr = lang === "tr";
+  document.documentElement.lang = tr ? "tr" : "en";
+  document.querySelectorAll(".tr").forEach((el) => { el.hidden = !tr; });
+  document.querySelectorAll(".en").forEach((el) => { el.hidden = tr; });
+  document.querySelectorAll("img[data-en]").forEach((img) => { img.src = tr ? img.dataset.tr : img.dataset.en; });
+  document.querySelectorAll("button[data-set]").forEach((btn) => { btn.setAttribute("aria-pressed", String(btn.dataset.set === (tr ? "tr" : "en"))); });
+  try { localStorage.setItem(key, tr ? "tr" : "en"); } catch (e) {}
+}
+document.querySelectorAll("button[data-set]").forEach((btn) => btn.addEventListener("click", () => setLang(btn.dataset.set)));
+let saved = "en";
+try { saved = localStorage.getItem(key) || "en"; } catch (e) {}
+setLang(saved === "tr" ? "tr" : "en");
+</script>
+<style>
+.in-window { color-scheme: dark; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.in-window body { background: #1e1e1f; color: #f2f2f7; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.9375rem; line-height: 1.55; text-rendering: optimizeLegibility; }
+.in-window main { max-width: 68ch; margin: 0 auto; padding: 0 22px 22px; }
+.in-window nav, .in-window .site-link { display: none; }
+.in-window h1 { margin-top: 4px; font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
+.in-window p, .in-window li { text-wrap: pretty; }
+.in-window img { display: block; border: 0; border-radius: 10px; }
+.in-window pre { background: #2a2a2c; border: 0; border-radius: 10px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.8125rem; line-height: 1.55; overflow-x: auto; }
+.in-window code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+</style>
+<script>
+(() => {
+  const lang = new URLSearchParams(location.search).get("window");
+  if (!lang) return;
+  document.documentElement.classList.add("in-window");
+  if (typeof setLang === "function") setLang(lang === "tr" ? "tr" : "en");
+})();
+</script>

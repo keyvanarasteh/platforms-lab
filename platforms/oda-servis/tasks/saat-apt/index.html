@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OdaServis</title>
+<style>
+body { margin: 0; background: #f3f7fb; color: #1f4e79; font: 16px/1.45 Segoe UI, Helvetica, Arial, sans-serif; }
+main { max-width: 680px; margin: 28px auto; padding: 0 16px 32px; }
+nav { display: flex; gap: 8px; margin: 0 0 12px; }
+button { border: 2px solid #1f4e79; background: #ffffff; color: #1f4e79; font: inherit; padding: 4px 10px; cursor: pointer; }
+button[aria-pressed="true"] { background: #1f4e79; color: #ffffff; }
+img { width: 100%; height: auto; background: #ffffff; border: 2px solid #1f4e79; }
+ul { padding-left: 18px; }
+[hidden] { display: none !important; }
+pre { background: #ffffff; border: 2px solid #1f4e79; padding: 10px; overflow-x: auto; }
+</style>
+<main>
+<nav>
+<button type="button" data-set="en" aria-pressed="true">EN</button>
+<button type="button" data-set="tr" aria-pressed="false">TR</button>
+</nav>
+<h1>OdaServis</h1>
+<p class="en">Room service does not install while the clock is wrong. Set Istanbul, then upgrade.</p>
+<p class="tr" hidden>Oda servisi saat yanlışken kurulmaz. Önce İstanbul, sonra upgrade.</p>
+<img src="gorev.gif" data-en="gorev.gif" data-tr="gorev.tr.gif" alt="OdaServis">
+<ul class="en">
+<li>Software room app, mode 770</li>
+<li>Security room log, mode 750</li>
+<li>Database room data, mode 770</li>
+</ul>
+<ul class="tr" hidden>
+<li>Yazılım odası app, mod 770</li>
+<li>Güvenlik odası log, mod 750</li>
+<li>Veritabanı odası data, mod 770</li>
+</ul>
+<!-- steps -->
+<div class="en">
+<h2 class="en">Why this job</h2>
+<p class="en">A wrong clock stamps the install at the wrong hour. Set the clock first.</p>
+<p class="en">Question: who may enter, and who may write?</p>
+<h2 class="en">1. Guess</h2>
+<p class="en">Run <code>python3 scripts/predict.py oda-servis &lt;student-no&gt;</code>, answer <code>predict.txt</code>, run it again.</p>
+<h2 class="en">2. Build</h2>
+<p class="en">Write <code>apply.sh</code> (the three rooms) and run it on your server with <code>sudo bash apply.sh</code>.</p>
+<h2 class="en">3. Mission</h2>
+<p class="en">Room service takes a call from a guest in Delhi.</p>
+<p class="en"><code>task.sh</code> holds these commands, one per line:</p>
+<pre>sudo timedatectl set-timezone Europe/Istanbul
+sudo apt update
+sudo apt upgrade
+TZ=Asia/Kolkata date</pre>
+<h2 class="en">4. Break and fix</h2>
+<p class="en">Lock your <code>log/</code> door so that even its owner is refused, then open it again.</p>
+<p class="en">Write one sentence in <code>why.txt</code>, in your own words: why was it refused, or why did it stop, and what fixed it?</p>
+<h2 class="en">What to submit</h2>
+<p class="en">In <code>platforms/oda-servis/students/&lt;student-no&gt;/</code>: <code>predict.txt</code>, <code>predict.svg</code>, <code>apply.sh</code>, <code>task.sh</code>, <code>why.txt</code> and <code>output.txt</code>.</p>
+<p class="en"><code>output.txt</code> is one recording of these, on your own server:</p>
+</div>
+<div class="tr" hidden>
+<h2 class="tr" hidden>Bu iş neden</h2>
+<p class="tr" hidden>Yanlış saat, kurulumu yanlış saate yazar. Önce saat.</p>
+<p class="tr" hidden>Soru: kim girer, kim yazar?</p>
+<h2 class="tr" hidden>1. Tahmin</h2>
+<p class="tr" hidden><code>python3 scripts/predict.py oda-servis &lt;numara&gt;</code> çalıştır, <code>predict.txt</code> dosyasını cevapla, tekrar çalıştır.</p>
+<h2 class="tr" hidden>2. Kur</h2>
+<p class="tr" hidden><code>apply.sh</code> (üç oda) yaz ve sunucunda <code>sudo bash apply.sh</code> ile çalıştır.</p>
+<h2 class="tr" hidden>3. Görev</h2>
+<p class="tr" hidden>Oda servisi Delhi'deki konuktan sipariş alıyor.</p>
+<p class="tr" hidden><code>task.sh</code> şu komutları her satırda bir tane içerir:</p>
+<pre>sudo timedatectl set-timezone Europe/Istanbul
+sudo apt update
+sudo apt upgrade
+TZ=Asia/Kolkata date</pre>
+<h2 class="tr" hidden>4. Boz ve düzelt</h2>
+<p class="tr" hidden><code>log/</code> kapını sahibi bile giremeyecek şekilde kilitle, sonra yeniden aç.</p>
+<p class="tr" hidden><code>why.txt</code> içine kendi cümlenle yaz: neden reddedildi ya da durdu, ne düzeltti?</p>
+<h2 class="tr" hidden>Ne teslim edilir</h2>
+<p class="tr" hidden><code>platforms/oda-servis/students/&lt;numara&gt;/</code> içinde: <code>predict.txt</code>, <code>predict.svg</code>, <code>apply.sh</code>, <code>task.sh</code>, <code>why.txt</code> ve <code>output.txt</code>.</p>
+<p class="tr" hidden><code>output.txt</code> kendi sunucunda bunların tek kaydıdır:</p>
+</div>
+<pre>export SYSTEMD_PAGER=cat
+script output.txt
+echo &lt;student-no&gt; oda-servis
+date
+hostname
+sudo timedatectl set-timezone Europe/Istanbul
+sudo apt update
+sudo apt upgrade
+TZ=Asia/Kolkata date
+sudo mkdir -p /tmp/oda-servis/log
+sudo chown oda-servis-sec:oda-servis-sec /tmp/oda-servis/log
+sudo chmod 000 /tmp/oda-servis/log
+sudo -u oda-servis-sec ls /tmp/oda-servis/log
+sudo chmod 750 /tmp/oda-servis/log
+sudo -u oda-servis-sec ls -ld /tmp/oda-servis/log
+exit</pre>
+<!-- /steps -->
+<div class="site-link"><p><a class="en" href="../../">Back to the platform</a><a class="tr" href="../../" hidden>Platforma dön</a></p>
+</div></main>
+<script>
+const key = "platforms-lab-lang";
+function setLang(lang) {
+  const tr = lang === "tr";
+  document.documentElement.lang = tr ? "tr" : "en";
+  document.querySelectorAll(".tr").forEach((el) => { el.hidden = !tr; });
+  document.querySelectorAll(".en").forEach((el) => { el.hidden = tr; });
+  document.querySelectorAll("img[data-en]").forEach((img) => { img.src = tr ? img.dataset.tr : img.dataset.en; });
+  document.querySelectorAll("button[data-set]").forEach((btn) => { btn.setAttribute("aria-pressed", String(btn.dataset.set === (tr ? "tr" : "en"))); });
+  try { localStorage.setItem(key, tr ? "tr" : "en"); } catch (e) {}
+}
+document.querySelectorAll("button[data-set]").forEach((btn) => btn.addEventListener("click", () => setLang(btn.dataset.set)));
+let saved = "en";
+try { saved = localStorage.getItem(key) || "en"; } catch (e) {}
+setLang(saved === "tr" ? "tr" : "en");
+</script>
+<style>
+.in-window { color-scheme: dark; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.in-window body { background: #1e1e1f; color: #f2f2f7; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.9375rem; line-height: 1.55; text-rendering: optimizeLegibility; }
+.in-window main { max-width: 68ch; margin: 0 auto; padding: 0 22px 22px; }
+.in-window nav, .in-window .site-link { display: none; }
+.in-window h1 { margin-top: 4px; font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
+.in-window p, .in-window li { text-wrap: pretty; }
+.in-window img { display: block; border: 0; border-radius: 10px; }
+.in-window pre { background: #2a2a2c; border: 0; border-radius: 10px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.8125rem; line-height: 1.55; overflow-x: auto; }
+.in-window code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+</style>
+<script>
+(() => {
+  const lang = new URLSearchParams(location.search).get("window");
+  if (!lang) return;
+  document.documentElement.classList.add("in-window");
+  if (typeof setLang === "function") setLang(lang === "tr" ? "tr" : "en");
+})();
+</script>

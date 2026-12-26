@@ -97,7 +97,8 @@ def panes(slug: str, task: str) -> list[tuple]:
     capture = ('<pre>export SYSTEMD_PAGER=cat\nscript output.txt</pre>')
     out.append(("output", "Output", "Çıktı", "#00a3bf", "≡",
         rows(("Start recording.", "Kaydı başlat.")) + capture
-        + rows(("Run the commands on the Task page, then type <code>exit</code>.", "Görev sayfasındaki komutları çalıştır, sonra <code>exit</code> yaz."),
+        + rows(("Run the commands on the Task page, then type <code>exit</code> twice: the first leaves SSH, the second stops the recording.", "Görev sayfasındaki komutları çalıştır, sonra iki kez <code>exit</code> yaz: ilki SSH oturumunu, ikincisi kaydı kapatır.") if task == "remote-ssh" else
+               ("Run the commands on the Task page, then type <code>exit</code>.", "Görev sayfasındaki komutları çalıştır, sonra <code>exit</code> yaz."),
                ("It must be your own server. Identical outputs are marked as copies.", "Kendi sunucun olmalı. Aynı çıktılar kopya işaretlenir.")), False))
     out.append(("submit", "Hand in", "Teslim", "#ff3b30", "↑",
         rows((f"At least one commit starts with <code>{slug}:</code> and touches no other platform’s student folder.", f"En az bir commit <code>{slug}:</code> ile başlar ve başka platformun öğrenci klasörüne dokunmaz."),

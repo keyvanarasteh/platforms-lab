@@ -2,6 +2,8 @@
 
 This repository is one Ubuntu server. Each platform has three rooms.
 
+> This server is a building. Each platform has three rooms. The lobby guard and the lock on the room are different. Question: can the security group write in `log`? No. `750` reads and enters. It does not write. `app` and `data` are `770`: the group reads, writes, and enters. Anyone else stays out. `chmod 777` hands the key to the street.
+
 | Room | Who | Mode | Meaning |
 |---|---|---|---|
 | `app/` | software group | 770 | The group can read, write, and enter. Others cannot enter. |
@@ -40,6 +42,8 @@ Do not use `chmod 777`. Do not add another user or another mode. Timers, sockets
 ## Türkçe
 
 Bu depo bir Ubuntu sunucusudur. Her platformun üç odası vardır.
+
+> Bu sunucu bir binadır. Her platformun üç odası vardır. Holdaki görevli ile odanın kilidi ayrıdır. Soru: güvenlik grubu `log` odasına yazabilir mi? Hayır. `750` okur ve girer, yazamaz. `app` ve `data` `770`: grup okur, yazar, girer. Başkası giremez. `chmod 777` anahtarı sokağa verir.
 
 | Oda | Kim | Mod | Ne demek |
 |---|---|---|---|

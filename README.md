@@ -77,7 +77,13 @@ Grading is not in this repository.
 
 ## Türkçe
 
+Bu depo yalnız Açık Kaynak İşletim Sistemleri (MYO203) içindir. Sayfalar İngilizce açılır. EN | TR düğmesi Türkçeye geçer. 36 platform `platforms/` altındadır. Not scripti bu depoda değildir.
+
 Herkesin **kendi platformu** vardır: boş bir tane seç, başlamadan önce ders grubunda rezerve et. KısaYol örnek çözümdür, rezerve edilemez. Dört adım: tahmin et, kur, platformunun görevini yap, boz ve düzelt. `predict` sorularında `dev`, `sec` ve `db` odanın sahibi değil, o grubun ikinci üyesidir.
+
+Soru: güvenlik grubu `log` odasına yazabilir mi? Hayır: `750` okur ve girer, yazamaz; `app` ve `data` `770` olduğu için grup orada yazar.
+
+Depoyu forkla ve kendi `master` dalını koru. Fork’ta Actions sekmesinden Actions’ı aç. Pull Request açarken hedef depo olarak bu depoyu değil kendi fork’unu seç. Teslim edilecek dosyalar platformunun görev sayfasındadır. `output.txt` kendi sunucundan alınır; aynı çıktıyı veren herkes kopya işaretlenir.
 
 ## Platforms
 
@@ -119,12 +125,6 @@ Herkesin **kendi platformu** vardır: boş bir tane seç, başlamadan önce ders
 | `platforms/mavi-kapi` | MaviKapı |
 | `platforms/tek-raf` | TekRaf |
 | `platforms/komut-avlu` | KomutAvlu |
-
-## Türkçe
-
-Bu depo yalnız Açık Kaynak İşletim Sistemleri (MYO203) içindir. Sayfalar İngilizce açılır. EN | TR düğmesi Türkçeye geçer. 36 platform `platforms/` altındadır. Not scripti bu depoda değildir.
-
-Depoyu forkla ve kendi `master` dalını koru. Fork’ta Actions sekmesinden Actions’ı aç. Pull Request açarken hedef depo olarak bu depoyu değil kendi fork’unu seç. Son tarih: 30.12.2026 Çarşamba 23:59. Kişi başı bir platform, dört adım. Teslim edilecek dosyalar platformunun görev sayfasındadır. `output.txt` kendi sunucundan alınır; aynı çıktıyı veren herkes kopya işaretlenir.
 
 ## Publish the site
 
